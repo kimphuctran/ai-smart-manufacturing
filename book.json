@@ -1,0 +1,27 @@
+{
+  "slug": "ai-smart-manufacturing",
+  "title": "Artificial Intelligence for Smart Manufacturing",
+  "subtitle": "Methods, Applications, and Challenges",
+  "name": "Artificial Intelligence for Smart Manufacturing: Methods, Applications, and Challenges",
+  "year": 2023,
+  "isbn": "978-3-031-30509-2",
+  "ebook": "978-3-031-30510-8",
+  "doi": "10.1007/978-3-031-30510-8",
+  "publisher": "Springer",
+  "series": "Springer Series in Reliability Engineering",
+  "status": "Published",
+  "due": "",
+  "kind": "Edited book",
+  "people": [
+    "Kim Phuc Tran"
+  ],
+  "role": "Editor",
+  "url": "https://link.springer.com/book/10.1007/978-3-031-30510-8",
+  "question": "Which lots should get the last inspection slots?",
+  "topic": "Inspection policy",
+  "description": "Nine lots differ in defect probability, inspection cost and the consequences of release. Compare ranking by probability with ranking by expected savings.",
+  "study": "At three slots, compare expected escapes and total cost. Explain why a policy that misses more defective lots can cost less.",
+  "lab_id": "09",
+  "repository": "https://github.com/kimphuctran/ai-smart-manufacturing",
+  "lab_url": "https://kimphuctran.github.io/ai-smart-manufacturing/"
+}
