@@ -72,13 +72,29 @@ footer{padding:24px 0 31px;margin-top:15px;color:var(--soft);font-size:13px}
 @media(max-width:900px){.grid{grid-template-columns:270px minmax(0,1fr);gap:14px}.panel{padding:17px}.bar{grid-template-columns:108px 1fr 86px;gap:8px;font-size:13px}.bar .val{font-size:13px}.book a{font-size:18px}}
 @media(max-width:735px){.hero,.grid{display:block}.hero{padding:22px 0}.book{margin:20px 0 0;padding-left:13px}.book a{font-size:17px}.intro{font-size:15px}.prompt{margin:12px 0}.prompt p{font-size:16px}nav{gap:8px;font-size:13px}nav strong{font-size:17px}nav .actions{gap:13px}.bar{grid-template-columns:92px 1fr 79px}.track{height:16px}.kicker{letter-spacing:1px}.pills{gap:8px}.panel{padding:16px}.book p{font-size:12px}}
 @media(max-width:355px){.bar{grid-template-columns:82px 1fr 71px;gap:5px}.bar,.bar .val{font-size:12px}.wrap{width:94%}}
+
+#language{font:500 14px/1.4 system-ui,sans-serif;color:var(--ink);border:1px solid #b6c4c0;background:#fff;border-radius:6px;padding:7px 10px;cursor:pointer;max-width:100%}
+#language:focus-visible{outline:3px solid #cc7e2b;outline-offset:3px}
+
+nav .actions{gap:10px 16px}
+.bar>span, .hero, h2{overflow-wrap:anywhere}
+.bar .val{white-space:nowrap}
+.control label{column-gap:6px}
+.rhead select{width:auto;text-overflow:ellipsis}
+@media(max-width:735px){nav .actions{width:100%;gap:8px 13px}#language{margin-left:auto}}
+@media(max-width:520px){.bar{grid-template-columns:1fr max-content;gap:6px 10px}.bar .track{grid-row:2;grid-column:1/-1}.bar .val{grid-column:2;grid-row:1}.rhead select{width:100%}.rhead select,.panel button{white-space:normal}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<nav><a href="https://kimphuctran.github.io/book-labs/"><strong>Book labs</strong>　/　Kim Phuc Tran</a><div class="actions"><a href="https://kimphuctran.github.io/book-labs/">All books</a><a href="https://github.com/kimphuctran/ai-smart-manufacturing">GitHub ↗</a></div></nav>
+<nav><a href="https://kimphuctran.github.io/book-labs/"><strong>Book labs</strong>　/　Kim Phuc Tran</a><div class="actions"><a href="https://kimphuctran.github.io/book-labs/">All books</a><a href="https://github.com/kimphuctran/ai-smart-manufacturing">GitHub ↗</a><select id="language" aria-label="Language">
+<option lang="en" value="en">English</option>
+<option lang="fr" value="fr">Français</option>
+<option lang="vi" value="vi">Tiếng Việt</option>
+<option lang="nl" value="nl">Nederlands</option>
+</select></div></nav>
 <div class="hero"><div><div class="kicker">Lab 09　 /　Inspection policy</div><h1>Which lots should get the last inspection slots?</h1></div>
-<div class="book"><div class="kicker">Springer · 2023</div><a href="https://link.springer.com/book/10.1007/978-3-031-30510-8">Artificial Intelligence for Smart Manufacturing: Methods, Applications, and Challenges ↗</a><p>Editor · Kim Phuc Tran</p></div></div>
+<div class="book"><div class="kicker">Springer · 2023</div><a lang="en" href="https://link.springer.com/book/10.1007/978-3-031-30510-8">Artificial Intelligence for Smart Manufacturing: Methods, Applications, and Challenges ↗</a><p>Editor · Kim Phuc Tran</p></div></div>
 </div></header>
 <main class="wrap">
 <p class="intro">Nine lots differ in defect probability, inspection cost and the consequences of release. Compare ranking by probability with ranking by expected savings.</p>
@@ -97,42 +113,176 @@ footer{padding:24px 0 31px;margin-top:15px;color:var(--soft);font-size:13px}
 <script>
 'use strict';
 const slug='ai-smart-manufacturing', model={"axes":[["capacity","Inspection slots",[0,1,2,3,4,5,6,7,8,9],3],["risk-factor","Actual risk multiplier",[0.25,0.5,0.75,1,1.25,1.5,2],1]],"metrics":[["total_cost","Expected cost","",1,2],["expected_escapes","Expected escapes","",1,2],["escape_cost","Escape cost","",1,2],["review_cost","Review cost","",1,2]],"label":"policy","context":"Inspection prevents a defective lot escaping. Ranking uses the original estimates. The multiplier changes only the evaluation probabilities, capped at one. Savings-based allocation may leave slots open.","header":["policy","capacity","risk_factor","inspected","review_cost","escape_cost","expected_escapes","total_cost"],"table":{"0,0":[["release","0","0.25","","0","121.69500000000001","0.6849999999999999","121.69500000000001"],["risk","0","0.25","","0","121.69500000000001","0.6849999999999999","121.69500000000001"],["value","0","0.25","","0","121.69500000000001","0.6849999999999999","121.69500000000001"]],"0,1":[["release","0","0.5","","0","243.39000000000001","1.3699999999999999","243.39000000000001"],["risk","0","0.5","","0","243.39000000000001","1.3699999999999999","243.39000000000001"],["value","0","0.5","","0","243.39000000000001","1.3699999999999999","243.39000000000001"]],"0,2":[["release","0","0.75","","0","365.085","2.0549999999999997","365.085"],["risk","0","0.75","","0","365.085","2.0549999999999997","365.085"],["value","0","0.75","","0","365.085","2.0549999999999997","365.085"]],"0,3":[["release","0","1.0","","0","486.78000000000003","2.7399999999999998","486.78000000000003"],["risk","0","1.0","","0","486.78000000000003","2.7399999999999998","486.78000000000003"],["value","0","1.0","","0","486.78000000000003","2.7399999999999998","486.78000000000003"]],"0,4":[["release","0","1.25","","0","607.35","3.4","607.35"],["risk","0","1.25","","0","607.35","3.4","607.35"],["value","0","1.25","","0","607.35","3.4","607.35"]],"0,5":[["release","0","1.5","","0","719.82","3.88","719.82"],["risk","0","1.5","","0","719.82","3.88","719.82"],["value","0","1.5","","0","719.82","3.88","719.82"]],"0,6":[["release","0","2.0","","0","935.8000000000001","4.56","935.8000000000001"],["risk","0","2.0","","0","935.8000000000001","4.56","935.8000000000001"],["value","0","2.0","","0","935.8000000000001","4.56","935.8000000000001"]],"1,0":[["release","1","0.25","","0","121.69500000000001","0.6849999999999999","121.69500000000001"],["risk","1","0.25","A","10","112.47","0.48","122.47"],["value","1","0.25","D","22","76.69500000000001","0.61","98.69500000000001"]],"1,1":[["release","1","0.5","","0","243.39000000000001","1.3699999999999999","243.39000000000001"],["risk","1","0.5","A","10","224.94","0.96","234.94"],["value","1","0.5","D","22","153.39000000000001","1.22","175.39000000000001"]],"1,2":[["release","1","0.75","","0","365.085","2.0549999999999997","365.085"],["risk","1","0.75","A","10","337.41","1.44","347.41"],["value","1","0.75","D","22","230.085","1.8299999999999998","252.085"]],"1,3":[["release","1","1.0","","0","486.78000000000003","2.7399999999999998","486.78000000000003"],["risk","1","1.0","A","10","449.88","1.92","459.88"],["value","1","1.0","D","22","306.78000000000003","2.44","328.78000000000003"]],"1,4":[["release","1","1.25","","0","607.35","3.4","607.35"],["risk","1","1.25","A","10","562.35","2.4","572.35"],["value","1","1.25","D","22","382.35","3.025","404.35"]],"1,5":[["release","1","1.5","","0","719.82","3.88","719.82"],["risk","1","1.5","A","10","674.82","2.88","684.82"],["value","1","1.5","D","22","449.82","3.4299999999999997","471.82"]],"1,6":[["release","1","2.0","","0","935.8000000000001","4.56","935.8000000000001"],["risk","1","2.0","A","10","890.8000000000001","3.56","900.8000000000001"],["value","1","2.0","D","22","575.8000000000001","3.96","597.8000000000001"]],"2,0":[["release","2","0.25","","0","121.69500000000001","0.6849999999999999","121.69500000000001"],["risk","2","0.25","A B","22","107.35000000000001","0.32","129.35000000000002"],["value","2","0.25","D E","57","46.695","0.5499999999999999","103.695"]],"2,1":[["release","2","0.5","","0","243.39000000000001","1.3699999999999999","243.39000000000001"],["risk","2","0.5","A B","22","214.70000000000002","0.64","236.70000000000002"],["value","2","0.5","D E","57","93.39","1.0999999999999999","150.39"]],"2,2":[["release","2","0.75","","0","365.085","2.0549999999999997","365.085"],["risk","2","0.75","A B","22","322.05","0.96","344.05"],["value","2","0.75","D E","57","140.085","1.65","197.085"]],"2,3":[["release","2","1.0","","0","486.78000000000003","2.7399999999999998","486.78000000000003"],["risk","2","1.0","A B","22","429.40000000000003","1.28","451.40000000000003"],["value","2","1.0","D E","57","186.78","2.1999999999999997","243.78"]],"2,4":[["release","2","1.25","","0","607.35","3.4","607.35"],["risk","2","1.25","A B","22","536.75","1.5999999999999999","558.75"],["value","2","1.25","D E","57","232.35000000000002","2.725","289.35"]],"2,5":[["release","2","1.5","","0","719.82","3.88","719.82"],["risk","2","1.5","A B","22","644.1","1.92","666.1"],["value","2","1.5","D E","57","269.82","3.07","326.82"]],"2,6":[["release","2","2.0","","0","935.8000000000001","4.56","935.8000000000001"],["risk","2","2.0","A B","22","858.8000000000001","2.56","880.8000000000001"],["value","2","2.0","D E","57","335.8","3.48","392.8"]],"3,0":[["release","3","0.25","","0","121.69500000000001","0.6849999999999999","121.69500000000001"],["risk","3","0.25","A B C","36","97.75","0.19999999999999998","133.75"],["value","3","0.25","D E G","77","30.945","0.5325","107.945"]],"3,1":[["release","3","0.5","","0","243.39000000000001","1.3699999999999999","243.39000000000001"],["risk","3","0.5","A B C","36","195.5","0.39999999999999997","231.5"],["value","3","0.5","D E G","77","61.89","1.065","138.89"]],"3,2":[["release","3","0.75","","0","365.085","2.0549999999999997","365.085"],["risk","3","0.75","A B C","36","293.25","0.6","329.25"],["value","3","0.75","D E G","77","92.835","1.5975","169.83499999999998"]],"3,3":[["release","3","1.0","","0","486.78000000000003","2.7399999999999998","486.78000000000003"],["risk","3","1.0","A B C","36","391.0","0.7999999999999999","427.0"],["value","3","1.0","D E G","77","123.78","2.13","200.78"]],"3,4":[["release","3","1.25","","0","607.35","3.4","607.35"],["risk","3","1.25","A B C","36","488.75","1.0","524.75"],["value","3","1.25","D E G","77","153.6","2.6375","230.6"]],"3,5":[["release","3","1.5","","0","719.82","3.88","719.82"],["risk","3","1.5","A B C","36","586.5","1.2","622.5"],["value","3","1.5","D E G","77","175.32","2.965","252.32"]],"3,6":[["release","3","2.0","","0","935.8000000000001","4.56","935.8000000000001"],["risk","3","2.0","A B C","36","782.0","1.5999999999999999","818.0"],["value","3","2.0","D E G","77","209.8","3.34","286.8"]],"4,0":[["release","4","0.25","","0","121.69500000000001","0.6849999999999999","121.69500000000001"],["risk","4","0.25","A B C D","58","52.75","0.125","110.75"],["value","4","0.25","D E G A","87","21.72","0.3275","108.72"]],"4,1":[["release","4","0.5","","0","243.39000000000001","1.3699999999999999","243.39000000000001"],["risk","4","0.5","A B C D","58","105.5","0.25","163.5"],["value","4","0.5","D E G A","87","43.44","0.655","130.44"]],"4,2":[["release","4","0.75","","0","365.085","2.0549999999999997","365.085"],["risk","4","0.75","A B C D","58","158.25","0.375","216.25"],["value","4","0.75","D E G A","87","65.16","0.9824999999999999","152.16"]],"4,3":[["release","4","1.0","","0","486.78000000000003","2.7399999999999998","486.78000000000003"],["risk","4","1.0","A B C D","58","211.0","0.5","269.0"],["value","4","1.0","D E G A","87","86.88","1.31","173.88"]],"4,4":[["release","4","1.25","","0","607.35","3.4","607.35"],["risk","4","1.25","A B C D","58","263.75","0.625","321.75"],["value","4","1.25","D E G A","87","108.6","1.6375","195.6"]],"4,5":[["release","4","1.5","","0","719.82","3.88","719.82"],["risk","4","1.5","A B C D","58","316.5","0.75","374.5"],["value","4","1.5","D E G A","87","130.32","1.9649999999999999","217.32"]],"4,6":[["release","4","2.0","","0","935.8000000000001","4.56","935.8000000000001"],["risk","4","2.0","A B C D","58","422.0","1.0","480.0"],["value","4","2.0","D E G A","87","164.8","2.34","251.8"]],"5,0":[["release","5","0.25","","0","121.69500000000001","0.6849999999999999","121.69500000000001"],["risk","5","0.25","A B C D E","93","22.750000000000004","0.065","115.75"],["value","5","0.25","D E G A C","101","12.120000000000001","0.2075","113.12"]],"5,1":[["release","5","0.5","","0","243.39000000000001","1.3699999999999999","243.39000000000001"],["risk","5","0.5","A B C D E","93","45.50000000000001","0.13","138.5"],["value","5","0.5","D E G A C","101","24.240000000000002","0.415","125.24000000000001"]],"5,2":[["release","5","0.75","","0","365.085","2.0549999999999997","365.085"],["risk","5","0.75","A B C D E","93","68.25","0.195","161.25"],["value","5","0.75","D E G A C","101","36.36","0.6224999999999999","137.36"]],"5,3":[["release","5","1.0","","0","486.78000000000003","2.7399999999999998","486.78000000000003"],["risk","5","1.0","A B C D E","93","91.00000000000001","0.26","184.0"],["value","5","1.0","D E G A C","101","48.480000000000004","0.83","149.48000000000002"]],"5,4":[["release","5","1.25","","0","607.35","3.4","607.35"],["risk","5","1.25","A B C D E","93","113.75000000000001","0.325","206.75"],["value","5","1.25","D E G A C","101","60.6","1.0375","161.6"]],"5,5":[["release","5","1.5","","0","719.82","3.88","719.82"],["risk","5","1.5","A B C D E","93","136.5","0.39","229.5"],["value","5","1.5","D E G A C","101","72.72","1.2449999999999999","173.72"]],"5,6":[["release","5","2.0","","0","935.8000000000001","4.56","935.8000000000001"],["risk","5","2.0","A B C D E","93","182.00000000000003","0.52","275.0"],["value","5","2.0","D E G A C","101","88.0","1.38","189.0"]],"6,0":[["release","6","0.25","","0","121.69500000000001","0.6849999999999999","121.69500000000001"],["risk","6","0.25","A B C D E F","111","17.125000000000004","0.0275","128.125"],["value","6","0.25","D E G A C B","113","7.0","0.0475","120.0"]],"6,1":[["release","6","0.5","","0","243.39000000000001","1.3699999999999999","243.39000000000001"],["risk","6","0.5","A B C D E F","111","34.25000000000001","0.055","145.25"],["value","6","0.5","D E G A C B","113","14.0","0.095","127.0"]],"6,2":[["release","6","0.75","","0","365.085","2.0549999999999997","365.085"],["risk","6","0.75","A B C D E F","111","51.37500000000001","0.0825","162.375"],["value","6","0.75","D E G A C B","113","21.0","0.1425","134.0"]],"6,3":[["release","6","1.0","","0","486.78000000000003","2.7399999999999998","486.78000000000003"],["risk","6","1.0","A B C D E F","111","68.50000000000001","0.11","179.5"],["value","6","1.0","D E G A C B","113","28.0","0.19","141.0"]],"6,4":[["release","6","1.25","","0","607.35","3.4","607.35"],["risk","6","1.25","A B C D E F","111","85.62500000000001","0.1375","196.625"],["value","6","1.25","D E G A C B","113","35.0","0.2375","148.0"]],"6,5":[["release","6","1.5","","0","719.82","3.88","719.82"],["risk","6","1.5","A B C D E F","111","102.75000000000001","0.165","213.75"],["value","6","1.5","D E G A C B","113","42.0","0.285","155.0"]],"6,6":[["release","6","2.0","","0","935.8000000000001","4.56","935.8000000000001"],["risk","6","2.0","A B C D E F","111","137.00000000000003","0.22","248.00000000000003"],["value","6","2.0","D E G A C B","113","56.0","0.38","169.0"]],"7,0":[["release","7","0.25","","0","121.69500000000001","0.6849999999999999","121.69500000000001"],["risk","7","0.25","A B C D E F G","131","1.375","0.01","132.375"],["value","7","0.25","D E G A C B F","131","1.375","0.01","132.375"]],"7,1":[["release","7","0.5","","0","243.39000000000001","1.3699999999999999","243.39000000000001"],["risk","7","0.5","A B C D E F G","131","2.75","0.02","133.75"],["value","7","0.5","D E G A C B F","131","2.75","0.02","133.75"]],"7,2":[["release","7","0.75","","0","365.085","2.0549999999999997","365.085"],["risk","7","0.75","A B C D E F G","131","4.125","0.03","135.125"],["value","7","0.75","D E G A C B F","131","4.125","0.03","135.125"]],"7,3":[["release","7","1.0","","0","486.78000000000003","2.7399999999999998","486.78000000000003"],["risk","7","1.0","A B C D E F G","131","5.5","0.04","136.5"],["value","7","1.0","D E G A C B F","131","5.5","0.04","136.5"]],"7,4":[["release","7","1.25","","0","607.35","3.4","607.35"],["risk","7","1.25","A B C D E F G","131","6.875","0.05","137.875"],["value","7","1.25","D E G A C B F","131","6.875","0.05","137.875"]],"7,5":[["release","7","1.5","","0","719.82","3.88","719.82"],["risk","7","1.5","A B C D E F G","131","8.25","0.06","139.25"],["value","7","1.5","D E G A C B F","131","8.25","0.06","139.25"]],"7,6":[["release","7","2.0","","0","935.8000000000001","4.56","935.8000000000001"],["risk","7","2.0","A B C D E F G","131","11.0","0.08","142.0"],["value","7","2.0","D E G A C B F","131","11.0","0.08","142.0"]],"8,0":[["release","8","0.25","","0","121.69500000000001","0.6849999999999999","121.69500000000001"],["risk","8","0.25","A B C D E F G H","147","0.325","0.0025","147.325"],["value","8","0.25","D E G A C B F","131","1.375","0.01","132.375"]],"8,1":[["release","8","0.5","","0","243.39000000000001","1.3699999999999999","243.39000000000001"],["risk","8","0.5","A B C D E F G H","147","0.65","0.005","147.65"],["value","8","0.5","D E G A C B F","131","2.75","0.02","133.75"]],"8,2":[["release","8","0.75","","0","365.085","2.0549999999999997","365.085"],["risk","8","0.75","A B C D E F G H","147","0.975","0.0075","147.975"],["value","8","0.75","D E G A C B F","131","4.125","0.03","135.125"]],"8,3":[["release","8","1.0","","0","486.78000000000003","2.7399999999999998","486.78000000000003"],["risk","8","1.0","A B C D E F G H","147","1.3","0.01","148.3"],["value","8","1.0","D E G A C B F","131","5.5","0.04","136.5"]],"8,4":[["release","8","1.25","","0","607.35","3.4","607.35"],["risk","8","1.25","A B C D E F G H","147","1.625","0.0125","148.625"],["value","8","1.25","D E G A C B F","131","6.875","0.05","137.875"]],"8,5":[["release","8","1.5","","0","719.82","3.88","719.82"],["risk","8","1.5","A B C D E F G H","147","1.95","0.015","148.95"],["value","8","1.5","D E G A C B F","131","8.25","0.06","139.25"]],"8,6":[["release","8","2.0","","0","935.8000000000001","4.56","935.8000000000001"],["risk","8","2.0","A B C D E F G H","147","2.6","0.02","149.6"],["value","8","2.0","D E G A C B F","131","11.0","0.08","142.0"]],"9,0":[["release","9","0.25","","0","121.69500000000001","0.6849999999999999","121.69500000000001"],["risk","9","0.25","A B C D E F G H I","159","0","0","159"],["value","9","0.25","D E G A C B F","131","1.375","0.01","132.375"]],"9,1":[["release","9","0.5","","0","243.39000000000001","1.3699999999999999","243.39000000000001"],["risk","9","0.5","A B C D E F G H I","159","0","0","159"],["value","9","0.5","D E G A C B F","131","2.75","0.02","133.75"]],"9,2":[["release","9","0.75","","0","365.085","2.0549999999999997","365.085"],["risk","9","0.75","A B C D E F G H I","159","0","0","159"],["value","9","0.75","D E G A C B F","131","4.125","0.03","135.125"]],"9,3":[["release","9","1.0","","0","486.78000000000003","2.7399999999999998","486.78000000000003"],["risk","9","1.0","A B C D E F G H I","159","0","0","159"],["value","9","1.0","D E G A C B F","131","5.5","0.04","136.5"]],"9,4":[["release","9","1.25","","0","607.35","3.4","607.35"],["risk","9","1.25","A B C D E F G H I","159","0","0","159"],["value","9","1.25","D E G A C B F","131","6.875","0.05","137.875"]],"9,5":[["release","9","1.5","","0","719.82","3.88","719.82"],["risk","9","1.5","A B C D E F G H I","159","0","0","159"],["value","9","1.5","D E G A C B F","131","8.25","0.06","139.25"]],"9,6":[["release","9","2.0","","0","935.8000000000001","4.56","935.8000000000001"],["risk","9","2.0","A B C D E F G H I","159","0","0","159"],["value","9","2.0","D E G A C B F","131","11.0","0.08","142.0"]]}};
+
+// All translations are local so the saved HTML also works offline.
+const strings={
+  "Language": ["Langue","Ngôn ngữ","Taal"],
+  "All books": ["Tous les livres","Tất cả sách","Alle boeken"],
+  "Editor": ["Sous la direction de","Chủ biên","Redacteur"],
+  "Editors": ["Sous la direction de","Đồng chủ biên","Redacteuren"],
+  "Author": ["Auteur","Tác giả","Auteur"],
+  "28 February 2027": ["28 février 2027","28 tháng 2 năm 2027","28 februari 2027"],
+  "24 May 2027": ["24 mai 2027","24 tháng 5 năm 2027","24 mei 2027"],
+  "Forthcoming": ["À paraître","Sắp xuất bản","Te verschijnen"],
+  "Book labs": ["Ateliers des livres","Thực hành theo sách","Boekpractica"],
+  "Lab": ["Atelier","Bài thực hành","Practicum"],
+  "An interactive companion to": ["Atelier interactif associé à l’ouvrage","Bài thực hành tương tác đi kèm sách","Een interactief practicum bij"],
+  "Experiment": ["Expérience","Thí nghiệm","Experiment"],
+  "Reset": ["Réinitialiser","Đặt lại","Herstellen"],
+  "Try this": ["À vous de jouer","Hãy thử","Probeer zelf"],
+  "Synthetic data": ["Données synthétiques","Dữ liệu mô phỏng","Synthetische gegevens"],
+  "Comparison": ["Comparaison","So sánh","Vergelijking"],
+  "Measure": ["Indicateur","Chỉ số","Maatstaf"],
+  "Pin comparison": ["Fixer la référence","Ghim để so sánh","Vergelijking vastzetten"],
+  "Clear comparison": ["Effacer la référence","Bỏ ghim","Vergelijking wissen"],
+  "Pinned": ["Référence","Đã ghim","Vastgezet"],
+  "Black ticks show matching rows at": ["Les traits noirs indiquent les valeurs de référence des lignes correspondantes pour","Các vạch đen cho biết giá trị đã ghim của các dòng tương ứng với","Zwarte streepjes tonen de waarden van de overeenkomstige rijen bij"],
+  "Export CSV ↓": ["Exporter en CSV ↓","Xuất CSV ↓","CSV exporteren ↓"],
+  "Exercises ↗": ["Exercices ↗","Bài tập ↗","Oefeningen ↗"],
+  "Inspect all values": ["Afficher toutes les valeurs","Xem tất cả giá trị","Alle waarden bekijken"],
+  "Reproduce this setting in Python": ["Reproduire cette configuration en Python","Tái hiện cấu hình này bằng Python","Deze instellingen in Python reproduceren"],
+  "Each setting uses the output of the accompanying Python script. Open a terminal in this book’s folder and run": ["Les résultats de chaque configuration proviennent du script Python fourni. Ouvrez un terminal dans le dossier du livre et exécutez la commande suivante.","Kết quả của từng cấu hình được tạo bằng mã Python đi kèm. Mở cửa sổ dòng lệnh trong thư mục của sách và chạy lệnh sau.","De resultaten voor elke instelling zijn afkomstig van het bijbehorende Python-script. Open een terminal in de map van dit boek en voer de volgende opdracht uit."],
+  "View the model": ["Voir le modèle","Xem mô hình","Model bekijken"],
+  "Download instructions": ["Instructions de téléchargement","Hướng dẫn tải xuống","Downloadinstructies"],
+  "Independent teaching example · Synthetic results · Runs offline": ["Exemple pédagogique indépendant · Résultats simulés · Fonctionne hors ligne","Ví dụ giảng dạy độc lập · Kết quả mô phỏng · Dùng được ngoại tuyến","Onafhankelijk lesvoorbeeld · Gesimuleerde resultaten · Werkt offline"],
+  "Inspection policy": ["Politique de contrôle","Chính sách kiểm tra","Inspectiebeleid"],
+  "Which lots should get the last inspection slots?": ["Quels lots faut-il contrôler en priorité avec les derniers créneaux disponibles ?","Nên dành những lượt kiểm tra cuối cùng cho lô hàng nào?","Welke partijen krijgen de laatste beschikbare inspectieplaatsen?"],
+  "Nine lots differ in defect probability, inspection cost and the consequences of release. Compare ranking by probability with ranking by expected savings.": ["Neuf lots diffèrent par la probabilité de défaut, le coût de contrôle et les conséquences d’une mise en circulation. Comparez le classement par probabilité de défaut au classement par économies attendues.","Chín lô hàng có xác suất lỗi, chi phí kiểm tra và hậu quả khi xuất hàng khác nhau. Hãy so sánh cách xếp hạng theo xác suất lỗi với cách xếp hạng theo mức tiết kiệm kỳ vọng.","Negen partijen verschillen in de kans op een defect, de inspectiekosten en de gevolgen van vrijgave. Vergelijk de rangschikking op de kans op een defect met die op de verwachte besparing."],
+  "At three slots, compare expected escapes and total cost. Explain why a policy that misses more defective lots can cost less.": ["Avec trois créneaux de contrôle, comparez le nombre attendu de lots défectueux non détectés et le coût total. Comment expliquer qu’un contrôle laissant passer plus de lots défectueux puisse coûter moins cher ?","Với ba lượt kiểm tra, hãy so sánh số lô lỗi dự kiến bị bỏ sót và tổng chi phí. Vì sao một chính sách bỏ sót nhiều lô lỗi hơn lại có thể ít tốn kém hơn?","Vergelijk bij drie inspectieplaatsen het verwachte aantal gemiste defecte partijen en de totale kosten. Leg uit waarom een aanpak die meer defecte partijen mist toch goedkoper kan zijn."],
+  "Inspection prevents a defective lot escaping. Ranking uses the original estimates. The multiplier changes only the evaluation probabilities, capped at one. Savings-based allocation may leave slots open.": ["Le contrôle empêche de laisser passer un lot défectueux. Le classement repose sur les estimations initiales. Le multiplicateur modifie uniquement les probabilités d’évaluation, plafonnées à 1. Le classement par économies peut laisser des créneaux inutilisés.","Việc kiểm tra ngăn lô hàng lỗi được xuất đi. Thứ hạng dựa trên ước tính ban đầu. Hệ số chỉ thay đổi xác suất dùng để đánh giá, với giá trị tối đa là 1. Phân bổ theo mức tiết kiệm có thể không dùng hết số lượt kiểm tra.","Inspectie voorkomt dat een defecte partij wordt vrijgegeven. De rangschikking gebruikt de oorspronkelijke schattingen. De factor verandert alleen de kansen voor de evaluatie, met 1 als bovengrens. Bij toewijzing op basis van besparing kunnen inspectieplaatsen ongebruikt blijven."],
+  "Inspection slots": ["Créneaux de contrôle","Số lượt kiểm tra","Inspectieplaatsen"],
+  "Actual risk multiplier": ["Multiplicateur du risque réel","Hệ số nhân rủi ro thực tế","Factor voor werkelijk risico"],
+  "Expected cost": ["Coût attendu","Chi phí kỳ vọng","Verwachte kosten"],
+  "Expected escapes": ["Lots défectueux manqués en moyenne","Số lô lỗi dự kiến bị bỏ sót","Verwacht aantal gemiste partijen"],
+  "Escape cost": ["Coût des défauts manqués","Chi phí do bỏ sót lỗi","Kosten van gemiste defecten"],
+  "Review cost": ["Coût de contrôle","Chi phí kiểm tra","Inspectiekosten"],
+  "policy": ["politique","chính sách","beleid"],
+  "capacity": ["capacité","số lượt kiểm tra","capaciteit"],
+  "risk factor": ["facteur de risque","hệ số rủi ro","risicofactor"],
+  "inspected": ["lots contrôlés","lô đã kiểm tra","gecontroleerde partijen"],
+  "review cost": ["coût de contrôle","chi phí kiểm tra","inspectiekosten"],
+  "escape cost": ["coût des défauts manqués","chi phí bỏ sót","kosten gemiste defecten"],
+  "expected escapes": ["lots défectueux manqués en moyenne","số lô lỗi dự kiến bị bỏ sót","verwacht aantal gemiste partijen"],
+  "total cost": ["coût total","tổng chi phí","totale kosten"],
+  "By savings": ["Par économies","Theo mức tiết kiệm","Op besparing"],
+  "By risk": ["Par risque","Theo rủi ro","Op risico"],
+  "No inspection": ["Sans contrôle","Không kiểm tra","Geen inspectie"],
+  "value": ["économies","mức tiết kiệm","besparing"],
+  "risk": ["risque","rủi ro","risico"],
+  "release": ["sans contrôle","xuất không kiểm tra","vrijgave"],
+  "no lots": ["aucun lot","không có lô nào","geen partijen"],
+  "Risk ranking selects {0}. Savings ranking selects {1}. Their expected costs are {2} and {3} units, respectively.": ["Le classement par risque retient {0}. Celui par économies retient {1}. Les coûts attendus sont respectivement de {2} et {3} unités.","Các lô được chọn theo rủi ro là {0}. Theo mức tiết kiệm, kết quả là {1}. Chi phí kỳ vọng tương ứng là {2} và {3} đơn vị.","De rangschikking op risico selecteert {0}. Die op besparing selecteert {1}. De verwachte kosten zijn respectievelijk {2} en {3} eenheden."],
+  "Inspection policy · Book labs · Kim Phuc Tran": ["Politique de contrôle · Ateliers des livres · Kim Phuc Tran","Chính sách kiểm tra · Thực hành theo sách · Kim Phuc Tran","Inspectiebeleid · Boekpractica · Kim Phuc Tran"],
+  "Which lots should get the last inspection slots? An interactive companion to Artificial Intelligence for Smart Manufacturing: Methods, Applications, and Challenges": ["Quels lots faut-il contrôler en priorité avec les derniers créneaux disponibles ? Atelier interactif associé à l’ouvrage Artificial Intelligence for Smart Manufacturing: Methods, Applications, and Challenges","Nên dành những lượt kiểm tra cuối cùng cho lô hàng nào? Bài thực hành tương tác đi kèm sách Artificial Intelligence for Smart Manufacturing: Methods, Applications, and Challenges","Welke partijen krijgen de laatste beschikbare inspectieplaatsen? Een interactief practicum bij Artificial Intelligence for Smart Manufacturing: Methods, Applications, and Challenges"],
+  "Lab 09　 /　Inspection policy": ["Atelier 09　 /　Politique de contrôle","Bài thực hành 09　 /　Chính sách kiểm tra","Practicum 09　 /　Inspectiebeleid"],
+  "Editor · Kim Phuc Tran": ["Sous la direction de · Kim Phuc Tran","Chủ biên · Kim Phuc Tran","Redacteur · Kim Phuc Tran"]
+};
+const language=document.getElementById('language');
+const supported=['en','fr','vi','nl'];
+const preference='kpt-lab-language';
+const requested=new URL(location.href).searchParams.get('lang');
+let saved='';
+try{saved=localStorage.getItem(preference)}catch{}
+let locale=[requested,saved,'en'].find(code=>supported.includes(code));
+function t(key,...args){
+ const translated=strings[key]?.[supported.indexOf(locale)-1]??key;
+ return args.length ? translated.replace(/\{(\d+)\}/g,(_,i)=>args[i]) : translated;
+}
+// Keep the English originals for repeated switches without rebuilding the page.
+const localize=[];
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+for(let node=walker.nextNode();node;node=walker.nextNode()){
+ const raw=node.data,key=raw.trim();
+ if(Object.hasOwn(strings,key))localize.push(()=>{node.data=raw.replace(key,t(key))});
+}
+for(const node of document.querySelectorAll('[aria-label],[placeholder],meta[name="description"],title')){
+ for(const attr of ['aria-label','placeholder','content']){
+  const original=node.getAttribute(attr);
+  if(original && Object.hasOwn(strings,original))localize.push(()=>node.setAttribute(attr,t(original)));
+ }
+}
+const originalTitle=document.title;
+const related=Array.from(document.querySelectorAll('a[href^="https://kimphuctran.github.io/"]'),a=>[a,a.href]);
+function setLanguage(next,manual=false){
+ locale=next;
+ language.value=locale;
+ document.documentElement.lang=locale;
+ document.title=t(originalTitle);
+ localize.forEach(update=>update());
+ if(manual||supported.includes(requested)){
+  try{localStorage.setItem(preference,locale)}catch{}
+ }
+ if(manual){
+  try{
+   const url=new URL(location.href);
+   url.searchParams.set('lang',locale);
+   history.replaceState(history.state,'',url);
+  }catch{}
+ }
+ related.forEach(([a,original])=>{
+  const url=new URL(original);
+  if(manual||locale!=='en'||supported.includes(requested))url.searchParams.set('lang',locale);
+  a.href=url.href;
+ });
+ redraw();
+}
+language.addEventListener('change',()=>setLanguage(language.value,true));
+
+// Localize numbers only on screen. Keep the CSV, commands and model unchanged.
+function display(value){
+ const str=String(value);
+ return locale==='en'?str:str.replace(/^(\-?\d+)\./,'$1,');
+}
+function tableValue(value){
+ if(value==='')return '—';
+ return display(t(value));
+}
 const el=id=>document.getElementById(id);
 const {axes,metrics,label,context,header,table}=model;
 let pos=axes.map(a=>a[2].indexOf(a[3])), pin=null;
 const point=()=>pos.map((j,i)=>axes[i][2][j]);
 const rows=()=>table[pos.join(',')].map(r=>Object.fromEntries(header.map((h,j)=>[h,r[j]])));
 function nameOf(r){
- return ({value:'By savings',risk:'By risk',release:'No inspection'})[r[label]] || r[label];
+ return t(({value:'By savings',risk:'By risk',release:'No inspection'})[r[label]] || r[label]);
 }
 function takeaway(a){
- const d=(s,k=2)=>Number(s).toFixed(k);
- return 'Risk ranking selects '+(a[1].inspected||'no lots')+'. Savings ranking selects '+(a[2].inspected||'no lots')+'. Their expected costs are '+d(a[1].total_cost)+' and '+d(a[2].total_cost)+' units, respectively.';
+ const d=(s,k=2)=>display(Number(s).toFixed(k));
+ return t("Risk ranking selects {0}. Savings ranking selects {1}. Their expected costs are {2} and {3} units, respectively.",
+   a[1].inspected||t('no lots'),
+   a[2].inspected||t('no lots'),
+   d(a[1].total_cost),
+   d(a[2].total_cost));
 }
 function controls(){
- el('inputs').innerHTML=axes.map(([key,title,v],i)=>'<div class="control"><label class="line" for="x'+i+'">'+title+' <output id="v'+i+'"></output></label><input id="x'+i+'" type="range" min="0" max="'+(v.length-1)+'" step="1" value="'+pos[i]+'"><div class="line ends"><span>'+v[0]+'</span><span>'+v[v.length-1]+'</span></div></div>').join('');
+ el('inputs').innerHTML=axes.map(([key,title,v],i)=>'<div class="control"><label class="line" for="x'+i+'">'+t(title)+' <output id="v'+i+'"></output></label><input id="x'+i+'" type="range" min="0" max="'+(v.length-1)+'" step="1" value="'+pos[i]+'"><div class="line ends"><span>'+display(v[0])+'</span><span>'+display(v[v.length-1])+'</span></div></div>').join('');
  axes.forEach((a,i)=>el('x'+i).oninput=e=>{pos[i]=+e.target.value;render()});
 }
 function render(){
- const a=rows(),values=point(),[key,title,unit,mult,dp]=metrics[+el('measure').value];
- values.forEach((v,i)=>{el('v'+i).textContent=v;el('x'+i).setAttribute('aria-valuetext',String(v))});
+ const a=rows(),values=point(),[key,title,rawUnit,mult,dp]=metrics[+el('measure').value];
+ const unit=rawUnit==='%'&&locale==='fr'?' %':t(rawUnit);
+ values.forEach((v,i)=>{el('v'+i).textContent=display(v);el('x'+i).setAttribute('aria-valuetext',display(v))});
  const old=pin?new Map(pin.rows.map(r=>[nameOf(r),Number(r[key])*mult])):new Map();
  const vals=a.map(r=>Number(r[key])*mult),maximum=Math.max(...vals,...old.values())||1;
- el('heading').textContent=title;
- el('pinned').textContent=pin?'Black ticks show matching rows at '+pin.values.map((n,i)=>axes[i][1]+' '+n).join(' · ')+'.':'';
+ el('heading').textContent=t(title);
+ el('pinned').textContent=pin?t('Black ticks show matching rows at')+' '+pin.values.map((n,i)=>t(axes[i][1])+' '+display(n)).join(' · ')+'.':'';
  el('bars').innerHTML=a.map((r,j)=>{
   const nm=nameOf(r),val=vals[j],v=old.get(nm);
-  const marker=v===undefined?'':'<em title="Pinned '+v.toFixed(dp)+unit+'" style="left:'+100*v/maximum+'%"></em>';
-  return '<div class="bar '+(r.alert==='True'?'mark':(j%2?'alt':''))+'"><span>'+nm+'</span><div class="track"><i style="width:'+100*val/maximum+'%"></i>'+marker+'</div><b class="val">'+val.toFixed(dp)+unit+'</b></div>';
+  const marker=v===undefined?'':'<em title="'+t('Pinned')+' '+display(v.toFixed(dp))+unit+'" style="left:'+100*v/maximum+'%"></em>';
+  return '<div class="bar '+(r.alert==='True'?'mark':(j%2?'alt':''))+'"><span>'+nm+'</span><div class="track"><i style="width:'+100*val/maximum+'%"></i>'+marker+'</div><b class="val">'+display(val.toFixed(dp))+unit+'</b></div>';
  }).join('');
  el('readout').textContent=takeaway(a);
- el('notes').textContent=context;
+ el('notes').textContent=t(context);
  el('command').textContent='python lab.py '+values.map((v,i)=>'--'+axes[i][0]+' '+v).join(' ')+' --csv results.csv';
- el('values').innerHTML='<thead><tr>'+header.map(h=>'<th scope="col">'+h.replaceAll('_',' ')+'</th>').join('')+'</tr></thead><tbody>'+a.map(r=>'<tr>'+header.map(h=>'<td>'+(r[h]===''?'—':r[h])+'</td>').join('')+'</tr>').join('')+'</tbody>';
- el('pin').textContent=pin?'Clear comparison':'Pin comparison';
+ el('values').innerHTML='<thead><tr>'+header.map(h=>'<th scope="col">'+t(h.replaceAll('_',' '))+'</th>').join('')+'</tr></thead><tbody>'+a.map(r=>'<tr>'+header.map(h=>'<td>'+tableValue(r[h])+'</td>').join('')+'</tr>').join('')+'</tbody>';
+ el('pin').textContent=t(pin?'Clear comparison':'Pin comparison');
  el('pin').setAttribute('aria-pressed',String(!!pin));
 }
-el('measure').innerHTML=metrics.map((m,i)=>'<option value="'+i+'">'+m[1]+'</option>').join('');
+function redraw(){
+ const previous=el('measure').value||'0';
+ el('measure').innerHTML=metrics.map((m,i)=>'<option value="'+i+'">'+t(m[1])+'</option>').join('');
+ el('measure').value=previous;
+ controls();render();
+}
 el('measure').onchange=render;
 el('pin').onclick=()=>{pin=pin?null:{values:point(),rows:rows()};render()};
 el('reset').onclick=()=>{pin=null;pos=axes.map(a=>a[2].indexOf(a[3]));el('measure').value='0';controls();render()};
@@ -141,6 +291,6 @@ el('export').onclick=()=>{
  const url=URL.createObjectURL(new Blob([lines],{type:'text/csv;charset=utf-8'}));
  const a=document.createElement('a');a.href=url;a.download=slug+'-'+point().join('_')+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 };
-controls();render();
+setLanguage(locale);
 </script>
 </body></html>
