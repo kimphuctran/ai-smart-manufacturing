@@ -1,5 +1,7 @@
 # Artificial Intelligence for Smart Manufacturing: Methods, Applications, and Challenges
 
+**English** · [Français](README.fr.md) · [Nederlands](README.nl.md) · [Tiếng Việt](README.vi.md)
+
 Editor · Kim Phuc Tran  
 Springer · 2023 · Springer Series in Reliability Engineering
 
