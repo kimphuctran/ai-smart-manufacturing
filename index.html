@@ -83,6 +83,15 @@ nav .actions{gap:10px 16px}
 .rhead select{width:auto;text-overflow:ellipsis}
 @media(max-width:735px){nav .actions{width:100%;gap:8px 13px}#language{margin-left:auto}}
 @media(max-width:520px){.bar{grid-template-columns:1fr max-content;gap:6px 10px}.bar .track{grid-row:2;grid-column:1/-1}.bar .val{grid-column:2;grid-row:1}.rhead select{width:100%}.rhead select,.panel button{white-space:normal}}
+
+.aims{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:22px;border-block:1px solid var(--line);margin:0 0 20px;padding:14px 0;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.aims>div+div{padding-left:22px;border-left:1px solid var(--line)}
+.aims dt{font-weight:700;color:var(--acc);margin-bottom:4px}
+.aims dd{margin:0}
+.aims details{background:none;border:0;box-shadow:none;padding:0;margin:6px 0 0;overflow:visible}
+.aims summary{font-size:14px;font-weight:600;color:var(--acc);padding:3px 0;cursor:pointer}
+.aims p{margin-top:5px}
+@media(max-width:800px){.aims{grid-template-columns:1fr;gap:10px;padding:12px 0;margin-bottom:14px}.aims>div+div{padding:0;border:0}.aims dt{margin:0 5px 0 0}.aims dt,.aims dd{display:inline}.aims details{margin-top:3px}}
 </style>
 </head>
 <body>
@@ -98,6 +107,12 @@ nav .actions{gap:10px 16px}
 </div></header>
 <main class="wrap">
 <p class="intro">Nine lots differ in defect probability, inspection cost and the consequences of release. Compare ranking by probability with ranking by expected savings.</p>
+<dl class="aims">
+<div><dt>Learning objective</dt> <dd>Choose which lots to inspect when reducing cost and catching more defective lots lead to different priorities.</dd></div>
+<div><dt>First comparison</dt> <dd>Use 3 slots and a risk multiplier of 1. Compare both rankings on expected cost, then switch to expected escapes.
+<details class="solution"><summary>Check your result</summary><p>Ranking by risk misses 0.80 lots on average at a cost of 427.00. Ranking by savings misses 2.13 at a cost of 200.78.</p></details></dd></div>
+<div><dt>Why it matters</dt> <dd>One missed lot may cost far more than another. Decide which consequence matters most before allocating scarce inspection time.</dd></div>
+</dl>
 <div class="grid"><aside><div class="panel"><div class="line"><h2>Experiment</h2><button id="reset">Reset</button></div><div id="inputs"></div></div>
 <div class="prompt"><div class="kicker">Try this</div><p>At three slots, compare expected escapes and total cost. Explain why a policy that misses more defective lots can cost less.</p></div></aside>
 <div>
@@ -116,6 +131,14 @@ const slug='ai-smart-manufacturing', model={"axes":[["capacity","Inspection slot
 
 // All translations are local so the saved HTML also works offline.
 const strings={
+  "Learning objective": ["Objectif pédagogique","Mục tiêu học tập","Leerdoel"],
+  "First comparison": ["Première comparaison","So sánh đầu tiên","Eerste vergelijking"],
+  "Why it matters": ["Enjeu pratique","Ý nghĩa thực tiễn","Waarom dit telt"],
+  "Check your result": ["Vérifier le résultat","Đối chiếu kết quả","Controleer je uitkomst"],
+  "Choose which lots to inspect when reducing cost and catching more defective lots lead to different priorities.": ["Choisir les lots à contrôler lorsque réduire les coûts et détecter davantage de lots défectueux conduisent à des priorités différentes.","Chọn lô cần kiểm tra khi mục tiêu giảm chi phí và mục tiêu phát hiện nhiều lô lỗi hơn dẫn đến thứ tự ưu tiên khác nhau.","Kies welke partijen je inspecteert als kosten verlagen en meer defecte partijen opsporen tot verschillende prioriteiten leiden."],
+  "Use 3 slots and a risk multiplier of 1. Compare both rankings on expected cost, then switch to expected escapes.": ["Choisissez 3 places et un multiplicateur de risque de 1. Comparez le coût attendu des deux classements, puis les lots défectueux manqués en moyenne.","Chọn 3 suất kiểm tra và hệ số rủi ro bằng 1. So sánh hai cách xếp hạng theo chi phí kỳ vọng, rồi chuyển sang số lô lỗi dự kiến bị bỏ sót.","Kies 3 inspectieplaatsen en een risicofactor van 1. Vergelijk beide rangschikkingen op verwachte kosten en daarna op het verwachte aantal gemiste partijen."],
+  "One missed lot may cost far more than another. Decide which consequence matters most before allocating scarce inspection time.": ["Un lot défectueux manqué peut coûter bien plus qu’un autre. Précisez la conséquence à privilégier avant de répartir le temps de contrôle disponible.","Thiệt hại do bỏ sót lỗi có thể rất khác nhau giữa các lô. Hãy xác định hậu quả nào đáng quan tâm nhất trước khi phân bổ thời gian kiểm tra.","De ene gemiste partij kan veel meer kosten dan de andere. Bepaal welk gevolg het zwaarst weegt voordat je de beperkte inspectietijd verdeelt."],
+  "Ranking by risk misses 0.80 lots on average at a cost of 427.00. Ranking by savings misses 2.13 at a cost of 200.78.": ["Le classement par risque laisse passer en moyenne 0,80 lot défectueux pour un coût de 427,00. Celui par économies en laisse passer 2,13 pour 200,78.","Xếp theo rủi ro bỏ sót trung bình 0,80 lô với chi phí 427,00. Xếp theo khoản tiết kiệm bỏ sót 2,13 lô với chi phí 200,78.","Rangschikken op risico mist gemiddeld 0,80 partijen tegen een kostprijs van 427,00. Rangschikken op besparing mist er 2,13 voor 200,78."],
   "Language": ["Langue","Ngôn ngữ","Taal"],
   "All books": ["Tous les livres","Tất cả sách","Alle boeken"],
   "Editor": ["Sous la direction de","Chủ biên","Redacteur"],
