@@ -32,6 +32,11 @@ Open `index.html` to use the experiment offline. Select **Pin comparison**, move
 
 To recompute all available settings and rebuild `index.html`, run `python tools/build.py` from the repository root. The build reads the [book record](book.json) and runs `lab.py` for each setting.
 
+## Project history
+
+My research on industrial decision support in 2016–2023 shaped the question behind this lab about how best to use limited inspection time. In 2026–2027 I prepared and shared the nine-lot experiment so readers can compare the cost of inspecting the riskiest lots first with the cost of choosing by expected savings.  
+— Kim Phuc Tran
+
 ## Book record
 
 Print ISBN 978-3-031-30509-2 · eBook ISBN 978-3-031-30510-8 · [DOI 10.1007/978-3-031-30510-8](https://doi.org/10.1007/978-3-031-30510-8)
